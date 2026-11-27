@@ -5,6 +5,10 @@ import numpy as np
 app = Flask(__name__)
 model = pickle.load(open("model.pkl", "rb"))
 
+@app.route('/')
+def home():
+    return "Flask ML API is live on AWS EC2!"
+
 @app.route('/predict', methods=['POST'])
 def predict():
     data = request.json['data']
